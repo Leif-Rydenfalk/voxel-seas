@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voxel Seas</title>
+<style>
+  html,body{margin:0;height:100%;background:#0b1a24;overflow:hidden;font-family:system-ui,sans-serif;color:#f4ecd8}
+  canvas{display:block;width:100vw;height:100vh}
+  #loading{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#0b1a24;z-index:10}
+  #loading h1{font-size:2.4rem;margin:0 0 .5rem;letter-spacing:.08em;color:#e8b64a}
+  #hud-stats{position:fixed;left:8px;top:8px;font:12px monospace;background:#0008;padding:3px 6px;border-radius:3px}
+  #crosshair{position:fixed;left:50%;top:50%;width:10px;height:10px;margin:-5px;border:1px solid #fff9;border-radius:50%}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud-root"></div>
+<div id="loading"><h1>VOXEL SEAS</h1><p>Loading</p><small>Click the game to capture the mouse. WASD move, Space/C up/down, Shift fast.</small></div>
+<script type="module">
+import { startGame } from './src/game.js';
+startGame(document.getElementById('c'), document.getElementById('hud-root')).catch((e) => {
+  (window.__voxelseas = window.__voxelseas || { errors: [] }).errors.push('boot: ' + (e && e.stack || e));
+  document.querySelector('#loading p').textContent = 'Error: ' + e.message;
+});
+</script>
+</body>
+</html>
